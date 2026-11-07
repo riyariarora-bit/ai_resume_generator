@@ -1,0 +1,6 @@
+Flask>=3.0,<4.0
+python-dotenv>=1.0
+reportlab>=4.0
+google-generativeai>=0.8
+pypdf>=5.0,<7.0
+gunicorn>=21.0

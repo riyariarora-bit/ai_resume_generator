@@ -1,0 +1,17 @@
+{
+  "id": "9580278bd69c",
+  "name": "Nisha Verma",
+  "title": "Nisha Verma resume",
+  "updated_at": "2026-09-23T05:28:42Z",
+  "data": {
+    "email": "nisha@example.com",
+    "name": "Nisha Verma",
+    "skills": [
+      "Python",
+      "SQL",
+      "Power BI"
+    ],
+    "summary": "Data analyst with strong dashboarding experience.",
+    "target_role": "Data Analyst"
+  }
+}

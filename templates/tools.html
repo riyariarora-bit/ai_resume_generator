@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Tools | AI Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Resume Tools</h1>
+            <p>Import, share, and compare your saved resumes.</p>
+            <div class="auth-bar">
+                <div class="auth-actions">
+                    <a class="secondary-btn auth-button" href="{{ url_for('home') }}">Resume Builder</a>
+                    <button class="secondary-btn auth-button" id="logoutBtn" type="button" onclick="logoutUser()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="tools-main">
+        <section class="form-container tools-container">
+            <h2>Import & Share</h2>
+            <p class="subtitle">Import a resume to continue editing it in the builder, or create a shareable link.</p>
+            <div class="import-grid">
+                <textarea id="importSource" rows="5" placeholder="Paste LinkedIn profile, JSON resume data, or resume text here..."></textarea>
+                <input id="resumeImportFile" type="file" accept=".pdf,.docx,.json,.txt,.md">
+                <div class="inline-actions">
+                    <button class="secondary-btn" type="button" onclick="importProfileData()">Import Profile</button>
+                    <button class="secondary-btn" type="button" onclick="shareResumeLink()">Share Current Resume</button>
+                </div>
+                <input id="shareLinkInput" type="text" readonly placeholder="Generated share link will appear here">
+            </div>
+        </section>
+
+        <section class="form-container tools-container">
+            <h2>Saved Resumes</h2>
+            <p class="subtitle">Choose two saved resumes to compare their content and ATS scores.</p>
+            <div class="compare-selectors">
+                <label for="compareResumeA">First resume</label>
+                <select id="compareResumeA"></select>
+                <label for="compareResumeB">Second resume</label>
+                <select id="compareResumeB"></select>
+                <button class="primary-utility" type="button" onclick="compareSavedResume()">Compare Resumes</button>
+            </div>
+            <div id="compareResults" class="compare-panel hidden"></div>
+            <div id="savedResumesList" class="saved-resume-list"></div>
+        </section>
+
+        <div id="error" class="error hidden"></div>
+    </main>
+
+    <div id="toastContainer" class="toast-container"></div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

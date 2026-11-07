@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Create account' if mode == 'register' else 'Login' }} | AI Resume Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+    <header class="login-header">
+        <a class="login-header-brand" href="{{ url_for('login_page') }}">AI Resume Generator</a>
+    </header>
+
+    <main class="login-shell">
+        <section class="login-panel" aria-labelledby="loginTitle">
+            <div class="login-brand">
+                <span class="login-brand-mark" aria-hidden="true">AI</span>
+                <h1 id="loginTitle">AI Resume Generator</h1>
+            </div>
+            <h2>{{ 'Create your account' if mode == 'register' else 'Login' }}</h2>
+            <p>Sign in to save and manage your resumes.</p>
+
+            <form id="authForm" class="login-form">
+                {% if mode == 'register' %}
+                <label for="authName">Full name</label>
+                <input id="authName" name="name" type="text" autocomplete="name" required>
+                {% endif %}
+                <label for="authEmail">Email</label>
+                <input id="authEmail" name="email" type="email" autocomplete="email" required>
+                <label for="authPassword">Password</label>
+                <input id="authPassword" name="password" type="password" autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" minlength="6" required>
+                <p id="authError" class="login-error" role="alert" hidden></p>
+                <button class="primary-utility" type="submit">{{ 'Create account' if mode == 'register' else 'Login' }}</button>
+            </form>
+
+            <p class="login-switch">
+                {% if mode == 'register' %}
+                Already have an account? <a href="{{ url_for('login_page') }}">Login</a>
+                {% else %}
+                Don't have an account? <a href="{{ url_for('login_page', mode='register') }}">Register</a>
+                {% endif %}
+            </p>
+        </section>
+    </main>
+
+    <script>
+        const authMode = {{ mode|tojson }};
+        const authForm = document.getElementById("authForm");
+        const authError = document.getElementById("authError");
+
+        authForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            authError.hidden = true;
+
+            const formData = new FormData(authForm);
+            const payload = {
+                email: formData.get("email"),
+                password: formData.get("password")
+            };
+            if (authMode === "register") payload.name = formData.get("name");
+
+            try {
+                const endpoint = authMode === "register" ? "/auth/register" : "/auth/login";
+                const response = await fetch(endpoint, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+                if (!response.ok) throw new Error(result.error || "Authentication failed.");
+                window.location.assign("{{ url_for('home') }}");
+            } catch (error) {
+                authError.textContent = error.message;
+                authError.hidden = false;
+            }
+        });
+    </script>
+</body>
+</html>

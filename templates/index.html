@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Generator</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="header-content">
+
+        <h1>AI Resume Generator</h1>
+
+        <p>
+            Create an ATS-friendly resume using Artificial Intelligence
+        </p>
+
+        <div class="auth-bar">
+            <div id="authStatus" class="auth-status hidden">Guest</div>
+            <div class="auth-actions">
+                <a class="secondary-btn auth-button" href="{{ url_for('resume_tools') }}">Resume Tools</a>
+                <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page') }}">Login</a>
+                <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page', mode='register') }}">Register</a>
+                <button class="secondary-btn auth-button hidden" id="logoutBtn" type="button" onclick="logoutUser()">Logout</button>
+            </div>
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<main>
+
+
+    <!-- ================================================= -->
+    <!-- FORM -->
+    <!-- ================================================= -->
+
+    <section class="form-container">
+
+        <h2>Build Your Resume</h2>
+
+        <p class="subtitle">
+            Enter your information and let AI optimize your resume.
+        </p>
+
+        <div class="utility-actions top-actions">
+            <button
+                class="secondary-btn primary-utility"
+                type="button"
+                onclick="fillSampleData()"
+            >
+                🧪 Fill Sample Data
+            </button>
+            <button
+                class="secondary-btn"
+                type="button"
+                onclick="saveCurrentResume()"
+            >
+                💾 Save Resume
+            </button>
+        </div>
+
+        <label>Full Name *</label>
+
+        <input
+            id="name"
+            type="text"
+            placeholder="e.g. Riya Sharma"
+        >
+
+
+        <label>Email</label>
+
+        <input
+            id="email"
+            type="email"
+            placeholder="e.g. riya@gmail.com"
+        >
+
+
+        <label>Phone</label>
+
+        <input
+            id="phone"
+            type="text"
+            placeholder="+91 XXXXX XXXXX"
+        >
+
+
+        <label>LinkedIn</label>
+
+        <input
+            id="linkedin"
+            type="text"
+            placeholder="LinkedIn profile"
+        >
+
+
+        <label>GitHub</label>
+
+        <input
+            id="github"
+            type="text"
+            placeholder="GitHub profile"
+        >
+
+
+        <label>Education</label>
+
+        <textarea
+            id="education"
+            placeholder="B.Tech Computer Science, XYZ University, CGPA 8.5, 2023-2027"
+        ></textarea>
+
+
+        <label>Skills</label>
+
+        <textarea
+            id="skills"
+            placeholder="Python, Java, HTML, CSS, JavaScript, Machine Learning"
+        ></textarea>
+
+
+        <label>Projects</label>
+
+        <textarea
+            id="projects"
+            placeholder="AI Resume Generator - developed a web application that uses AI to generate resumes."
+        ></textarea>
+
+
+        <label>Experience</label>
+
+        <textarea
+            id="experience"
+            placeholder="Internship or work experience. Leave empty if you are a fresher."
+        ></textarea>
+
+
+        <label>Certifications</label>
+
+        <textarea
+            id="certifications"
+            rows="2"
+            placeholder="e.g. Google Data Analytics Certificate – Coursera, 2024"
+        ></textarea>
+
+
+        <label>Extracurricular Activities</label>
+
+        <textarea
+            id="extracurricular"
+            placeholder="e.g. Hackathon Winner 2024, Coding Club Lead, Volunteer work, Sports"
+        ></textarea>
+
+
+        <label>Languages</label>
+
+        <input
+            id="languages"
+            type="text"
+            placeholder="e.g. English (Fluent), Hindi (Native), German (Basic)"
+        >
+
+
+        <label>Professional Summary</label>
+
+        <textarea
+            id="summary"
+            placeholder="Briefly describe your background, strengths and career goal. Leave empty to let AI write it."
+        ></textarea>
+
+
+        <!-- JOB ROLE -->
+
+        <label>Target Job Role</label>
+
+        <select
+            id="job_role"
+            onchange="loadJobDescription()"
+        >
+
+            <option value="">
+                -- Select Job Role --
+            </option>
+
+            <option value="aiml">
+                AI / ML Intern
+            </option>
+
+            <option value="software">
+                Software Developer
+            </option>
+
+            <option value="data">
+                Data Analyst
+            </option>
+
+            <option value="frontend">
+                Frontend Developer
+            </option>
+
+            <option value="backend">
+                Backend Developer
+            </option>
+
+            <option value="fullstack">
+                Full Stack Developer
+            </option>
+
+            <option value="uiux">
+                UI/UX Designer
+            </option>
+
+            <option value="devops">
+                DevOps / Cloud Engineer
+            </option>
+
+            <option value="cybersecurity">
+                Cybersecurity Analyst
+            </option>
+
+            <option value="product">
+                Product Manager
+            </option>
+
+        </select>
+
+        <label>Resume Template</label>
+
+        <select id="template" onchange="updateLivePreview()">
+            <option value="classic">Classic</option>
+            <option value="modern">Modern</option>
+            <option value="elegant">Elegant</option>
+            <option value="minimal">Minimal</option>
+            <option value="minimalist">Minimalist</option>
+            <option value="executive">Executive</option>
+            <option value="creative">Creative</option>
+            <option value="tech">Tech</option>
+            <option value="corporate">Corporate</option>
+            <option value="dark">Dark</option>
+            <option value="academic">Academic</option>
+            <option value="premium">Premium</option>
+            <option value="mono">Mono</option>
+            <option value="bold">Bold</option>
+            <option value="sunset">Sunset</option>
+        </select>
+
+
+        <!-- JOB DESCRIPTION -->
+
+        <label>Target Job Description *</label>
+
+        <textarea
+            id="job_description"
+            placeholder="Select a job role above or paste your own job description."
+        ></textarea>
+
+
+        <div class="utility-actions">
+            <button
+                class="secondary-btn"
+                type="button"
+                onclick="saveDraft()"
+            >
+                💾 Save Draft
+            </button>
+
+            <button
+                class="secondary-btn"
+                type="button"
+                onclick="loadDrafts()"
+            >
+                📚 Load Drafts
+            </button>
+
+            <button
+                class="secondary-btn"
+                type="button"
+                onclick="suggestJobRoles()"
+            >
+                🎯 Suggest Roles
+            </button>
+        </div>
+
+        <div id="roleSuggestions" class="hidden"></div>
+        <div id="draftsList" class="hidden"></div>
+
+        <button
+            class="generate-btn"
+            onclick="generateResume()"
+        >
+
+            ✨ Generate AI Resume
+
+        </button>
+
+        <button
+            class="reset-btn"
+            type="button"
+            onclick="resetForm()"
+        >
+            Reset Form
+        </button>
+
+
+    </section>
+
+
+
+    <!-- ================================================= -->
+    <!-- AI RESULTS & PREVIEW -->
+    <!-- ================================================= -->
+
+    <section class="preview-container">
+
+        <h2>AI Resume Analysis</h2>
+
+        <div class="live-preview-wrap">
+            <div class="preview-heading">
+                <h3>Live Resume Preview</h3>
+                <span id="previewTemplateLabel">Classic template</span>
+            </div>
+            <article id="livePreview" class="resume-preview classic">
+                <header class="resume-preview-header">
+                    <h3 id="previewName">Your Name</h3>
+                    <p id="previewContact">Add your contact details</p>
+                </header>
+                <section>
+                    <h4>Summary</h4>
+                    <p id="previewSummary">Your professional summary will appear here.</p>
+                </section>
+                <div class="resume-meta-row">
+                    <section class="resume-meta-col">
+                        <h4>Skills</h4>
+                        <p id="previewSkills">Add skills to see them here.</p>
+                    </section>
+                    <section class="resume-meta-col">
+                        <h4>Education</h4>
+                        <p id="previewEducation">Add your education details.</p>
+                    </section>
+                </div>
+                <section>
+                    <h4>Projects</h4>
+                    <p id="previewProjects">Add projects to see them here.</p>
+                </section>
+                <div class="resume-stacked-section">
+                    <h4>Certifications</h4>
+                    <p id="previewCertifications">Add certifications to see them here.</p>
+                </div>
+                <section>
+                    <h4>Extracurricular Activities</h4>
+                    <p id="previewExtracurricular">Add extracurricular activities to see them here.</p>
+                </section>
+                <section>
+                    <h4>Languages</h4>
+                    <p id="previewLanguages">Add languages to see them here.</p>
+                </section>
+            </article>
+        </div>
+
+        <section class="checklist-panel" aria-labelledby="checklistTitle">
+            <div class="checklist-heading">
+                <h3 id="checklistTitle">Resume completeness</h3>
+                <strong id="checklistScore">0/7</strong>
+            </div>
+            <p id="checklistSummary" class="checklist-summary" aria-live="polite">Add your details to see what is ready and what could be improved.</p>
+            <ul id="checklistItems" class="checklist-items"></ul>
+            <p id="checklistTip" class="checklist-tip"></p>
+        </section>
+
+
+        <div
+            id="loading"
+            class="loading hidden"
+        >
+
+            <div class="spinner"></div>
+
+            <p>
+                AI is analyzing your resume...
+            </p>
+
+        </div>
+
+
+        <div
+            id="error"
+            class="error hidden"
+        ></div>
+
+
+        <div
+            id="result"
+            class="hidden"
+        >
+
+
+            <!-- ATS SCORE -->
+
+            <div class="score-card">
+
+                <p>ATS Compatibility Score</p>
+
+                <div
+                    id="score"
+                    class="score-number"
+                >
+                    0
+                </div>
+
+                <p class="score-label">
+                    out of 100
+                </p>
+
+            </div>
+
+            <div class="result-section ats-breakdown">
+                <h3>ATS Score Breakdown</h3>
+                <div id="atsBreakdown"></div>
+                <p id="atsSuggestion" class="ats-suggestion"></p>
+            </div>
+
+            <!-- SUMMARY -->
+
+            <div class="result-section">
+
+                <h3>
+                    Professional Summary
+                </h3>
+
+                <p id="summaryResult"></p>
+
+            </div>
+
+
+            <!-- SKILLS -->
+
+            <div class="result-section">
+
+                <h3>
+                    Recommended Skills
+                </h3>
+
+                <div id="skillsResult"></div>
+
+            </div>
+
+
+            <!-- PROJECTS -->
+
+            <div class="result-section">
+
+                <h3>
+                    Improved Projects
+                </h3>
+
+                <div id="projectsResult"></div>
+
+            </div>
+
+
+            <!-- CERTIFICATIONS -->
+
+            <div id="certificationsSection" class="result-section hidden">
+
+                <h3>
+                    Certifications
+                </h3>
+
+                <div id="certificationsResult"></div>
+
+            </div>
+
+
+            <!-- EXTRACURRICULAR ACTIVITIES -->
+
+            <div id="extracurricularSection" class="result-section hidden">
+
+                <h3>
+                    Extracurricular Activities
+                </h3>
+
+                <div id="extracurricularResult"></div>
+
+            </div>
+
+
+            <!-- LANGUAGES -->
+
+            <div id="languagesSection" class="result-section hidden">
+
+                <h3>
+                    Languages
+                </h3>
+
+                <div id="languagesResult"></div>
+
+            </div>
+
+
+            <!-- MISSING KEYWORDS -->
+
+            <div class="result-section">
+
+                <h3>
+                    Missing Job Keywords
+                </h3>
+
+                <div id="keywords"></div>
+
+            </div>
+
+
+            <!-- DOWNLOAD -->
+
+            <div class="download-actions">
+                <button class="download-btn" type="button" onclick="downloadResume()">
+                    📄 Download PDF
+                </button>
+                <button class="download-btn docx-download-btn" type="button" onclick="downloadResumeDocx()">
+                    📝 Download Word
+                </button>
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+</main>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<div id="coverLetterModal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Generated Cover Letter</h3>
+            <button type="button" class="close-btn" onclick="closeModal()">×</button>
+        </div>
+        <pre id="coverLetterText"></pre>
+        <div class="modal-actions">
+            <button class="secondary-btn" type="button" onclick="copyCoverLetter()">Copy</button>
+            <button class="reset-btn" type="button" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+</div>
+
+<footer>
+
+    <p>
+        AI Resume Generator | Applications of AI Project
+    </p>
+
+</footer>
+
+
+
+<script
+    src="{{ url_for('static', filename='script.js') }}">
+</script>
+
+
+</body>
+
+</html>
