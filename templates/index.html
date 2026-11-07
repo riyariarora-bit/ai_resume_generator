@@ -1,66 +1,45 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
-
     <title>AI Resume Generator</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='style.css') }}">
-
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=3) }}">
 </head>
 
-
-<body>
-
-
-<header>
-
-    <div class="header-content">
-
-        <h1>AI Resume Generator</h1>
-
-        <p>
-            Create an ATS-friendly resume using Artificial Intelligence
-        </p>
-
-        <div class="auth-bar">
-            <div id="authStatus" class="auth-status hidden">Guest</div>
-            <div class="auth-actions">
-                <a class="secondary-btn auth-button" href="{{ url_for('resume_tools') }}">Resume Tools</a>
-                <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page') }}">Login</a>
-                <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page', mode='register') }}">Register</a>
-                <button class="secondary-btn auth-button hidden" id="logoutBtn" type="button" onclick="logoutUser()">Logout</button>
+<body class="builder-page">
+<header class="builder-header">
+    <div class="header-content builder-header-content">
+        <div class="builder-header-row">
+            <div class="builder-title">
+                <span class="eyebrow">AI Resume Workspace</span>
+                <h1>AI Resume Generator</h1>
+                <p>Create an ATS-friendly resume using Artificial Intelligence</p>
+            </div>
+            <div class="auth-bar">
+                <div id="authStatus" class="auth-status hidden">Guest</div>
+                <div class="auth-actions">
+                    <a class="secondary-btn auth-button" href="{{ url_for('resume_tools') }}">Resume Tools</a>
+                    <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page') }}">Login</a>
+                    <a class="secondary-btn auth-button guest-auth-button" href="{{ url_for('login_page', mode='register') }}">Register</a>
+                    <button class="secondary-btn auth-button hidden" id="logoutBtn" type="button" onclick="logoutUser()">Logout</button>
+                </div>
             </div>
         </div>
-
     </div>
-
 </header>
-
-
-
-<main>
-
-
+<main class="builder-main">
     <!-- ================================================= -->
     <!-- FORM -->
     <!-- ================================================= -->
-
-    <section class="form-container">
-
+    <section class="form-container builder-panel">
+        <div class="section-kicker">Resume builder</div>
         <h2>Build Your Resume</h2>
-
         <p class="subtitle">
             Enter your information and let AI optimize your resume.
         </p>
-
-        <div class="utility-actions top-actions">
+        <div class="utility-actions top-actions builder-quick-actions">
             <button
                 class="secondary-btn primary-utility"
                 type="button"
@@ -76,202 +55,145 @@
                 💾 Save Resume
             </button>
         </div>
+        <div class="builder-form-section">
+            <div class="form-section-heading">
+                <span class="form-section-number">01</span>
+                <div>
+                    <h3>Personal details</h3>
+                    <p>How employers can reach you</p>
+                </div>
+            </div>
+            <div class="form-field-grid">
+                <div class="form-field">
+                    <label for="name">Full Name <span class="required-mark">*</span></label>
+                    <input id="name" type="text" placeholder="e.g. Riya Sharma">
+                </div>
+                <div class="form-field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" placeholder="e.g. riya@gmail.com">
+                </div>
+                <div class="form-field">
+                    <label for="phone">Phone</label>
+                    <input id="phone" type="text" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div class="form-field">
+                    <label for="linkedin">LinkedIn</label>
+                    <input id="linkedin" type="text" placeholder="LinkedIn profile">
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="github">GitHub</label>
+                    <input id="github" type="text" placeholder="GitHub profile">
+                </div>
+            </div>
+        </div>
 
-        <label>Full Name *</label>
+        <div class="builder-form-section">
+            <div class="form-section-heading">
+                <span class="form-section-number">02</span>
+                <div>
+                    <h3>Education & skills</h3>
+                    <p>Show your background and strengths</p>
+                </div>
+            </div>
+            <div class="form-field-grid">
+                <div class="form-field form-field-wide">
+                    <label for="education">Education</label>
+                    <textarea id="education" placeholder="B.Tech Computer Science, XYZ University, CGPA 8.5, 2023-2027"></textarea>
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="skills">Skills</label>
+                    <textarea id="skills" placeholder="Python, Java, HTML, CSS, JavaScript, Machine Learning"></textarea>
+                </div>
+            </div>
+        </div>
 
-        <input
-            id="name"
-            type="text"
-            placeholder="e.g. Riya Sharma"
-        >
+        <div class="builder-form-section">
+            <div class="form-section-heading">
+                <span class="form-section-number">03</span>
+                <div>
+                    <h3>Experience & projects</h3>
+                    <p>Add work, projects, and other achievements</p>
+                </div>
+            </div>
+            <div class="form-field-grid">
+                <div class="form-field form-field-wide">
+                    <label for="projects">Projects</label>
+                    <textarea id="projects" placeholder="AI Resume Generator - developed a web application that uses AI to generate resumes."></textarea>
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="experience">Experience</label>
+                    <textarea id="experience" placeholder="Internship or work experience. Leave empty if you are a fresher."></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="certifications">Certifications</label>
+                    <textarea id="certifications" rows="2" placeholder="e.g. Google Data Analytics Certificate – Coursera, 2024"></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="extracurricular">Activities</label>
+                    <textarea id="extracurricular" placeholder="e.g. Hackathon Winner 2024, Coding Club Lead, Volunteer work, Sports"></textarea>
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="languages">Languages</label>
+                    <input id="languages" type="text" placeholder="e.g. English (Fluent), Hindi (Native), German (Basic)">
+                </div>
+            </div>
+        </div>
 
-
-        <label>Email</label>
-
-        <input
-            id="email"
-            type="email"
-            placeholder="e.g. riya@gmail.com"
-        >
-
-
-        <label>Phone</label>
-
-        <input
-            id="phone"
-            type="text"
-            placeholder="+91 XXXXX XXXXX"
-        >
-
-
-        <label>LinkedIn</label>
-
-        <input
-            id="linkedin"
-            type="text"
-            placeholder="LinkedIn profile"
-        >
-
-
-        <label>GitHub</label>
-
-        <input
-            id="github"
-            type="text"
-            placeholder="GitHub profile"
-        >
-
-
-        <label>Education</label>
-
-        <textarea
-            id="education"
-            placeholder="B.Tech Computer Science, XYZ University, CGPA 8.5, 2023-2027"
-        ></textarea>
-
-
-        <label>Skills</label>
-
-        <textarea
-            id="skills"
-            placeholder="Python, Java, HTML, CSS, JavaScript, Machine Learning"
-        ></textarea>
-
-
-        <label>Projects</label>
-
-        <textarea
-            id="projects"
-            placeholder="AI Resume Generator - developed a web application that uses AI to generate resumes."
-        ></textarea>
-
-
-        <label>Experience</label>
-
-        <textarea
-            id="experience"
-            placeholder="Internship or work experience. Leave empty if you are a fresher."
-        ></textarea>
-
-
-        <label>Certifications</label>
-
-        <textarea
-            id="certifications"
-            rows="2"
-            placeholder="e.g. Google Data Analytics Certificate – Coursera, 2024"
-        ></textarea>
-
-
-        <label>Extracurricular Activities</label>
-
-        <textarea
-            id="extracurricular"
-            placeholder="e.g. Hackathon Winner 2024, Coding Club Lead, Volunteer work, Sports"
-        ></textarea>
-
-
-        <label>Languages</label>
-
-        <input
-            id="languages"
-            type="text"
-            placeholder="e.g. English (Fluent), Hindi (Native), German (Basic)"
-        >
-
-
-        <label>Professional Summary</label>
-
-        <textarea
-            id="summary"
-            placeholder="Briefly describe your background, strengths and career goal. Leave empty to let AI write it."
-        ></textarea>
-
-
-        <!-- JOB ROLE -->
-
-        <label>Target Job Role</label>
-
-        <select
-            id="job_role"
-            onchange="loadJobDescription()"
-        >
-
-            <option value="">
-                -- Select Job Role --
-            </option>
-
-            <option value="aiml">
-                AI / ML Intern
-            </option>
-
-            <option value="software">
-                Software Developer
-            </option>
-
-            <option value="data">
-                Data Analyst
-            </option>
-
-            <option value="frontend">
-                Frontend Developer
-            </option>
-
-            <option value="backend">
-                Backend Developer
-            </option>
-
-            <option value="fullstack">
-                Full Stack Developer
-            </option>
-
-            <option value="uiux">
-                UI/UX Designer
-            </option>
-
-            <option value="devops">
-                DevOps / Cloud Engineer
-            </option>
-
-            <option value="cybersecurity">
-                Cybersecurity Analyst
-            </option>
-
-            <option value="product">
-                Product Manager
-            </option>
-
-        </select>
-
-        <label>Resume Template</label>
-
-        <select id="template" onchange="updateLivePreview()">
-            <option value="classic">Classic</option>
-            <option value="modern">Modern</option>
-            <option value="elegant">Elegant</option>
-            <option value="minimal">Minimal</option>
-            <option value="minimalist">Minimalist</option>
-            <option value="executive">Executive</option>
-            <option value="creative">Creative</option>
-            <option value="tech">Tech</option>
-            <option value="corporate">Corporate</option>
-            <option value="dark">Dark</option>
-            <option value="academic">Academic</option>
-            <option value="premium">Premium</option>
-            <option value="mono">Mono</option>
-            <option value="bold">Bold</option>
-            <option value="sunset">Sunset</option>
-        </select>
-
-
-        <!-- JOB DESCRIPTION -->
-
-        <label>Target Job Description *</label>
-
-        <textarea
-            id="job_description"
-            placeholder="Select a job role above or paste your own job description."
-        ></textarea>
+        <div class="builder-form-section">
+            <div class="form-section-heading">
+                <span class="form-section-number">04</span>
+                <div>
+                    <h3>Summary & target role</h3>
+                    <p>Tailor your resume to the opportunity</p>
+                </div>
+            </div>
+            <div class="form-field-grid">
+                <div class="form-field form-field-wide">
+                    <label for="summary">Professional Summary</label>
+                    <textarea id="summary" placeholder="Briefly describe your background, strengths and career goal. Leave empty to let AI write it."></textarea>
+                </div>
+                <div class="form-field">
+                    <label for="job_role">Target Job Role</label>
+                    <select id="job_role" onchange="loadJobDescription()">
+                        <option value="">-- Select Job Role --</option>
+                        <option value="aiml">AI / ML Intern</option>
+                        <option value="software">Software Developer</option>
+                        <option value="data">Data Analyst</option>
+                        <option value="frontend">Frontend Developer</option>
+                        <option value="backend">Backend Developer</option>
+                        <option value="fullstack">Full Stack Developer</option>
+                        <option value="uiux">UI/UX Designer</option>
+                        <option value="devops">DevOps / Cloud Engineer</option>
+                        <option value="cybersecurity">Cybersecurity Analyst</option>
+                        <option value="product">Product Manager</option>
+                    </select>
+                </div>
+                <div class="form-field">
+                    <label for="template">Resume Template</label>
+                    <select id="template" onchange="updateLivePreview()">
+                        <option value="classic">Classic</option>
+                        <option value="modern">Modern</option>
+                        <option value="elegant">Elegant</option>
+                        <option value="minimal">Minimal</option>
+                        <option value="minimalist">Minimalist</option>
+                        <option value="executive">Executive</option>
+                        <option value="creative">Creative</option>
+                        <option value="tech">Tech</option>
+                        <option value="corporate">Corporate</option>
+                        <option value="dark">Dark</option>
+                        <option value="academic">Academic</option>
+                        <option value="premium">Premium</option>
+                        <option value="mono">Mono</option>
+                        <option value="bold">Bold</option>
+                        <option value="sunset">Sunset</option>
+                    </select>
+                </div>
+                <div class="form-field form-field-wide">
+                    <label for="job_description">Target Job Description <span class="required-mark">*</span></label>
+                    <textarea id="job_description" placeholder="Select a job role above or paste your own job description."></textarea>
+                </div>
+            </div>
+        </div>
 
 
         <div class="utility-actions">
@@ -329,8 +251,8 @@
     <!-- AI RESULTS & PREVIEW -->
     <!-- ================================================= -->
 
-    <section class="preview-container">
-
+    <section class="preview-container builder-panel">
+        <div class="section-kicker">Live analysis</div>
         <h2>AI Resume Analysis</h2>
 
         <div class="live-preview-wrap">
@@ -574,9 +496,7 @@
 
 
 
-<script
-    src="{{ url_for('static', filename='script.js') }}">
-</script>
+<script src="{{ url_for('static', filename='script.js', v=2) }}"></script>
 
 
 </body>
